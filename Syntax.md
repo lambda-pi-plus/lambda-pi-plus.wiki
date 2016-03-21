@@ -19,6 +19,11 @@ Multiple arguments are handled through currying. The above function is identical
 ```haskell
 (\ x -> (\ y -> x) )
 ```
+Unused arguments can be replaced with an underscore `_`.
+
+```haskell
+(\ x _ -> x)
+```
 
 ## Function calls/application
 
@@ -53,6 +58,28 @@ The `::` operator denotes "is-type-of"
 let f = (\ x y -> plus x (plus y y)
 ```
 
-## Natural Numbers
+### The type of types
+
+The type of all types is `*`. Any time we write `x :: type`, then `type :: *`.
+We lose consistency by allowing that `* :: *`.
+
+### Function types
+
+Basic functions are written using an infix arrow:
+
+```haskell
+let x = (\x -> plus x 2) (Nat -> Nat)
+```
+
+Dependent functions bind the value of an argument to be used further on in the type,
+using the `forall` keyword.
+
+```haskell
+let id = (\a x -> x) :: forall (a :: *)
+```
+
+## Data Types
+
+### Natural Numbers
 
 Numeric literals can be specified normally.
