@@ -91,7 +91,7 @@ A dependent-pair type is denoted with the `exists` keyword:
 let id = (\a x -> x) :: forall (a :: *) . a -> a
 ```
 
-A pair `(a,b)` has type `exists (x :: S) . T ` if `x :: S`, 
+A pair `(a,b)` has type `exists (x :: S) . T ` if `x` has type `S`, 
 and if `b` has type `T'`, 
 where `T'` is `T` with all occurrences of `x` replaced with `a`.
 
