@@ -25,6 +25,8 @@ Unused arguments can be replaced with an underscore `_`.
 (\ x _ -> x)
 ```
 
+Since functions are all anonymous, recursion is prohibited.
+
 ## Function calls/application
 
 A function is applied to arguments simply by placing them beside each other.
@@ -102,4 +104,29 @@ is equivalent to `exists (_ :: S) . T`.
 
 ### Natural Numbers
 
-Numeric literals can be specified normally.
+All natural numbers have the type `Nat`.
+
+Numeric literals can be specified normally:
+
+```haskell
+let x = 3 :: Nat
+```
+
+The language also has built-in constructors `Zero :: Nat` and `Succ :: Nat -> Nat`.
+Many more functions, such as `plus`, are defined as the prelude.
+
+#### Natural Number Elimination
+
+Since there is no recursion, there are custom *eliminator* functions which allow us to
+fold over data types.
+
+`natElim` takes lets us take a number-indexed return type, a zero-case, and a function
+which builds up a result for `Succ n` from the result for `n`.
+
+```haskell
+natElim :: 
+  forall (m :: Nat -> *) . 
+  m 0 ->
+  (forall (l :: Nat) . (m l) -> m (Succ l) ) ->
+  forall (n :: Nat) . m n 
+```
