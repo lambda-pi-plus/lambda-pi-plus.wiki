@@ -7,6 +7,10 @@ The language has a small set of features, and a relatively simple code-base, whi
 ideal for students learning to use dependent types,
 as well as for researchers looking for a language in which to test new features.
 
+LambdaPiPlus is based off of [LambdaPi](http://www.andres-loeh.de/LambdaPi/) and the corresponding paper [ A Tutorial Implementation of a Dependently Typed Lambda Calculus](https://www.andres-loeh.de/LambdaPi/LambdaPi.pdf). It has been extended with metavariables, existential types, and higher-order unification.
+
+In particular, the implemented unification algorithm is based off of [A tutorial implementation of dynamic pattern unification](http://adam.gundry.co.uk/pub/pattern-unify/).
+
 ## Goals
 - [x] Small set of core language features, simple syntax
 - [x] Easy to modify code-base
