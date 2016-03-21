@@ -75,8 +75,28 @@ Dependent functions bind the value of an argument to be used further on in the t
 using the `forall` keyword.
 
 ```haskell
-let id = (\a x -> x) :: forall (a :: *)
+let id = (\a x -> x) :: forall (a :: *) . a -> a
 ```
+
+In general, a function `\x -> body` has type `forall (x :: S) . T`, where `x` may occur in `T`, 
+if `body` has type `T` whenever `x` has type `S`.
+
+`S -> T` is equivalent to `forall (_ :: S) . T`.
+
+### Existential types
+
+A dependent-pair type is denoted with the `exists` keyword:
+
+```haskell
+let id = (\a x -> x) :: forall (a :: *) . a -> a
+```
+
+A pair `(a,b)` has type `exists (x :: S) . T ` if `x :: S`, 
+and if `b` has type `T'`, 
+where `T'` is `T` with all occurrences of `x` replaced with `a`.
+
+The prelude library defines a function `Prod`, where `Prod S T`
+is equivalent to `exists (_ :: S) . T`.
 
 ## Data Types
 
