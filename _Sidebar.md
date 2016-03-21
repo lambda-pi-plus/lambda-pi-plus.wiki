@@ -2,6 +2,6 @@
 
 [About](about)
 
-[Syntax](syntax
+[Syntax](syntax)
 
 [Prelude](prelude)
