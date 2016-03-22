@@ -63,7 +63,8 @@ let f = (\ x y -> plus x (plus y y)
 ### The type of types
 
 The type of all types is `*`. Any time we write `x :: type`, then `type :: *`.
-We lose consistency by allowing that `* :: *`.
+We lose consistency by allowing that `* :: *`, but it makes the language simpler
+since we don't need universe polymorphism.
 
 ### Function types
 
@@ -130,3 +131,54 @@ natElim ::
   (forall (l :: Nat) . (m l) -> m (Succ l) ) ->
   forall (n :: Nat) . m n 
 ```
+
+### Finite numbers
+The type `Fin` allows for natural numbers less than a maximum value.
+
+```haskell
+Fin :: Nat -> *
+```
+
+There are constructors similar to `Nat`, except they must all be indexed by their maximum element.
+
+```haskell
+FZero :: forall (n :: Nat) . Fin (Succ n)
+
+FSucc :: forall (n :: Nat) . Fin n -> Fin (Succ n)
+```
+
+An eliminator function exists, documented in the prelude.
+
+### Vectors
+
+There is a vector type, which allows for element-type and length-indexed lists:
+
+```haskell
+Vec :: * -> Nat -> *
+```
+
+There are two constructors, `Nil` for empty lists, and `Cons` for extending lists.
+
+```haskell
+Nil :: forall (a :: *) . Vec a 0
+
+Cons :: forall (a :: *) (n :: Nat) . a -> Vec a n -> Vec a (Succ n) 
+```
+
+A `vecElim` fold function exists, which is documented in the Prelude section.
+
+### Equality
+
+We can construct proofs that two values of the same type are equal, with the `Eq` type:
+
+```haskell
+Eq :: forall (a :: *) . a -> a -> *
+```
+
+Equality proofs are rooted in *reflexivity*, proofs that every value is equal to itself.
+
+```haskell
+Refl :: forall (a :: *) (x :: a) . Eq a x x
+```
+
+An eliminator, along with proofs of transitivity, symmetry, etc. are provided in the Prelude.
