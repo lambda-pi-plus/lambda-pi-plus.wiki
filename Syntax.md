@@ -58,7 +58,7 @@ annotated with their types.
 The `::` operator denotes "is-type-of"
 
 ```haskell
-let f = (\ x y -> plus x (plus y y)
+let f = (\ x y -> plus x (plus y y)) :: Nat -> Nat -> Nat
 ```
 
 ### The type of types
@@ -72,7 +72,7 @@ since we don't need universe polymorphism.
 Basic functions are written using an infix arrow:
 
 ```haskell
-let x = (\x -> plus x 2) (Nat -> Nat)
+let x = (\x -> plus x 2) :: (Nat -> Nat)
 ```
 
 Dependent functions bind the value of an argument to be used further on in the type,
