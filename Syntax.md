@@ -5,7 +5,8 @@ For an example of a syntactically valid file, see the [prelude](prelude)
 
 A source file consists of a number of statements, separated by newlines
 
-A statement is either of the form `let varname = ...` or `assume x :: ...`.
+A statement is either of the form `let varname = ...` or `assume x :: ...`. This lets
+us either define a value, or assume that a value of a given type exists (without actually constructing the value).
 
 ## Functions
 
