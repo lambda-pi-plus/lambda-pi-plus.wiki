@@ -1,5 +1,21 @@
 ```haskell
 
+--While not in the prelude, several data types and constructors are built into the language.
+Nat :: *
+Zero :: Nat
+Succ :: Nat -> Nat
+
+Fin :: Nat -> *
+FZero :: forall (n :: Nat) . Fin (Succ n)
+FSucc :: forall (n :: Nat) . Fin n -> Fin (Succ n)
+
+Vec :: * -> Nat -> *
+Nil :: forall (a :: *) . Vec a 0
+Cons :: forall (a :: *) (n :: Nat) . a -> Vec a n -> Vec a (Succ n) 
+
+Eq :: forall (a :: *) . a -> a -> *
+Refl :: forall (a :: *) (x :: a) . Eq a x x
+
 --Eliminators allow us to write folds over data without using recursion.
 --They are basically equivalent to inductive proofs over our data types.
 --Our Eliminators are built into the language, so they are not in the prelude
