@@ -11,6 +11,17 @@ LambdaPiPlus is based off of [LambdaPi](http://www.andres-loeh.de/LambdaPi/) and
 
 In particular, the implemented unification algorithm is based off of [A tutorial implementation of dynamic pattern unification](http://adam.gundry.co.uk/pub/pattern-unify/) by Gundry and McBride.
 
+## Improving Error Messages
+
+I created LambdaPiPlus as the starting language for the research of my Masters Thesis,
+on the subject of improving error messages in dependently-typed languages.
+I found in my research that it's hard to artificially create poorly-typed programs that resemble
+what a programmer (especially a novice DT programmer) would write.
+
+Part of my motivation for releasing LPP is to allow others to try it and, if they consent,
+collecting the source of small programs that fail to type-check.
+Source-code collection can be turned off by checking the box at the bottom of the "Try" page.
+
 ## Goals
 - [x] Small set of core language features, simple syntax
 - [x] Easy to modify code-base
