@@ -15,7 +15,7 @@ In particular, the implemented unification algorithm is based off of [A tutorial
 - [x] Small set of core language features, simple syntax
 - [x] Easy to modify code-base
 - [ ] Well documented code base
-- [ ] High-quality error messages. (This is the subject of ongoing research, which you can support by [trying the language](http://lambda-pi-plus.github.io) The current error messages are quite low quality.
+- [ ] High-quality error messages. (This is the subject of ongoing research, which you can support by [trying the language](http://lambda-pi-plus.github.io) The current error messages are quite low quality).
 
 ## Non-goals
 
