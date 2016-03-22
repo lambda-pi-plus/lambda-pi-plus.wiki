@@ -1,5 +1,7 @@
 ```haskell
 
+--Eliminators allow us to write folds over data without using recursion.
+--They are basically equivalent to inductive proofs over our data types.
 --Our Eliminators are built into the language, so they are not in the prelude
 --But they can be used as functions with the following types:
 
