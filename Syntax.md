@@ -183,3 +183,10 @@ Refl :: forall (a :: *) (x :: a) . Eq a x x
 ```
 
 An eliminator, along with proofs of transitivity, symmetry, etc. are provided in the Prelude.
+
+## Metavariables
+
+If there is an expression which has only one typesafe value, you can try omitting it and replacing it with a metavariable,
+denoted by the `_` character. A unification algorithm will attempt to solve for the value, but no proof-search is used.
+
+For example, we can replace `Refl Nat 3` with `Refl _ 3`, since we know the type argument must be `Nat` for the value argument `3` to be type-correct.
